@@ -1,0 +1,11 @@
+title: Orbit
+summary: Private team calls on your LAN or VPN. Host a room from your desktop and invite someone to join from Orbit or a browser.
+role: Creator
+kind: site
+date: '2026-12'
+status: active
+inProgress: true
+url: https://vincenttaverna.com/orbit/
+image: ../../assets/projects/orbit.svg
+imageAlt: Orbit wordmark.
+tags: ['Desktop', 'WebRTC', 'Rust']
