@@ -57,6 +57,7 @@ function rehypeCodeCopy() {
 export default defineConfig({
   site: siteConfig.url,
   trailingSlash: 'ignore',
+  redirects: { '/orbit': 'https://orbit.vinnymac.dev/' },
   prefetch: { defaultStrategy: 'hover' },
   integrations: [sitemap()],
   build: {

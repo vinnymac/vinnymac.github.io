@@ -5,7 +5,7 @@ kind: site
 date: '2026-12'
 status: active
 inProgress: true
-url: https://vincenttaverna.com/orbit/
-image: ../../assets/projects/orbit.svg
-imageAlt: Orbit wordmark.
+url: https://orbit.vinnymac.dev/
+image: ../../assets/projects/screenshots/orbit.webp
+imageAlt: Orbit’s prejoin screen with a camera preview and mute controls.
 tags: ['Desktop', 'WebRTC', 'Rust']

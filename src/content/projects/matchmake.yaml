@@ -1,0 +1,11 @@
+title: matchmake
+summary: Share an idea for something you want built, meet developers who want it too, and put your coding agents to work together.
+role: Creator
+kind: site
+date: '2026-12'
+inProgress: true
+status: active
+url: https://matchmake.pass.dev/
+image: ../../assets/projects/screenshots/matchmake.webp
+imageAlt: The matchmake logo, six white dots in a ring, beside the words “Barn-raising for software.”
+tags: ['Developer tools', 'Collaboration']
