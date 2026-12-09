@@ -65,7 +65,7 @@ const config: SiteConfig = {
     { label: 'About me', path: '/pages/about' },
   ],
   contacts: [
-    { label: 'email', href: 'mailto:vinnymac@gmail.com' },
+    { label: 'email', href: 'mailto:vincent.taverna@proton.me' },
     { label: 'bluesky', href: 'https://bsky.app/profile/vinnymac.dev' },
     { label: 'github', href: 'https://github.com/vinnymac' },
     { label: 'tangled', href: 'https://tangled.org/vinnymac.dev' },
