@@ -11,9 +11,6 @@ const projects = await getProjects();
 const groups = groupProjectsByYear(projects);
 const description = 'Some of my work over the years';
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).toString();
-// Only the first row of cards can be above the fold.
-const EAGER_CARDS = 3;
-let cardIndex = 0;
 
 // Filter options. Without JavaScript the radios still filter, through CSS :has().
 const total = projects.length;
@@ -69,7 +66,7 @@ const filters = [
                 data-kind={project.data.kind}
                 data-in-progress={project.data.inProgress || undefined}
               >
-                <ProjectCard project={project} eager={cardIndex++ < EAGER_CARDS} />
+                <ProjectCard project={project} priority={project === projects[0]} />
               </li>
             ))}
           </ul>

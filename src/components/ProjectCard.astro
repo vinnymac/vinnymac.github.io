@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import {
   displayHost,
   displayRepo,
@@ -11,13 +11,24 @@ import {
 
 interface Props {
   project: Project;
-  /** Cards in the first row load eagerly; everything below the fold is lazy. */
-  eager?: boolean;
+  priority: boolean;
 }
 
-const { project, eager = false } = Astro.props;
+const { project, priority } = Astro.props;
 const { data } = project;
 const image = projectImage(project);
+// Match the auto-fill grid (16rem minimum, 1.5rem gaps) and its 1px card
+// borders. Native auto sizing accounts for filters and scrollbar gutters.
+const cardSizes = [
+  '(min-width: 1400px) 307px',
+  '(min-width: 1243px) calc((100vw - 480.67px) / 3)',
+  '(min-width: 963px) calc((100vw - 454.67px) / 2)',
+  '(min-width: 960px) calc(100vw - 428.67px)',
+  '(min-width: 685px) calc(58.333vw - 42px)',
+  '(min-width: 576px) calc((100vw - 68px) / 2)',
+  'calc(100vw - 42px)',
+].join(', ');
+
 const titleId = `project-${project.id}`;
 
 const snapshotFormat = new Intl.DateTimeFormat(PROJECTS_LOCALE, {
@@ -129,12 +140,19 @@ const closedHint = data.inProgress ? 'Not public yet' : 'Closed source';
     </p>
   </div>
   <div class="card__media">
-    <Image
+    <Picture
       src={image}
       alt={data.imageAlt}
-      widths={[360, 640, 960]}
-      sizes="(min-width: 960px) 320px, (min-width: 685px) 420px, calc(100vw - 40px)"
-      loading={eager ? 'eager' : 'lazy'}
+      formats={['avif']}
+      fallbackFormat="webp"
+      width={640}
+      height={336}
+      fit="cover"
+      position="top"
+      widths={[320, 400, 540, 640, 750, 960]}
+      sizes={priority ? cardSizes : 'auto, ' + cardSizes}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
       decoding="async"
       class="card__image"
     />
