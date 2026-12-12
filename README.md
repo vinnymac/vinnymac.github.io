@@ -41,6 +41,7 @@ Other scripts:
 | `pnpm verify`          | Run formatting, lint, project-date tests, and type checks (matches CI) |
 | `pnpm preview`         | Serve the production build locally                                     |
 | `pnpm projects:images` | Fetch project OpenGraph images into `src/assets/projects/og/`          |
+| `pnpm check:links`     | Fail on internal links in `dist/` that redirect or 404 (runs in CI)    |
 | `pnpm vitals`          | Build, then measure Core Web Vitals with Lighthouse (see below)        |
 
 ## Measuring performance

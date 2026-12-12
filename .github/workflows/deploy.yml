@@ -37,6 +37,8 @@ jobs:
         run: pnpm verify
       - name: Build
         run: pnpm run build
+      - name: Check internal links (no redirects, no 404s)
+        run: pnpm check:links
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:

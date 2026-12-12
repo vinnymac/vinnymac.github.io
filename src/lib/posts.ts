@@ -9,12 +9,16 @@ export type Post = CollectionEntry<'posts'>;
  */
 export const postSlug = (post: Post): string => post.id;
 
-/** Full URL path for a post — composed from postSlug. */
-export const postPath = (post: Post): string => `/posts/${postSlug(post)}`;
+/**
+ * URL paths end in `/` because every page is built as `<path>/index.html`.
+ * GitHub Pages answers `/posts/foo` with a 301 to `/posts/foo/` (and behind
+ * Cloudflare, an extra http→https hop). `pnpm check:links` enforces this.
+ */
+export const postPath = (post: Post): string => `/posts/${postSlug(post)}/`;
 
-export const categoryPath = (category: string): string => `/category/${kebabCase(category)}`;
+export const categoryPath = (category: string): string => `/category/${kebabCase(category)}/`;
 
-export const tagPath = (tag: string): string => `/tag/${kebabCase(tag)}`;
+export const tagPath = (tag: string): string => `/tag/${kebabCase(tag)}/`;
 
 export const kebabCase = (value: string): string =>
   value

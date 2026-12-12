@@ -18,6 +18,7 @@
     "lint": "oxlint",
     "test:project-dates": "node --test scripts/project-dates.test.mjs",
     "verify": "pnpm fmt:check && pnpm lint && pnpm test:project-dates && pnpm check",
+    "check:links": "node scripts/check-links.ts",
     "vitals": "node scripts/measure-vitals.ts"
   },
   "dependencies": {
