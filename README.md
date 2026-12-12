@@ -41,6 +41,33 @@ Other scripts:
 | `pnpm verify`          | Run formatting, lint, project-date tests, and type checks (matches CI) |
 | `pnpm preview`         | Serve the production build locally                                     |
 | `pnpm projects:images` | Fetch project OpenGraph images into `src/assets/projects/og/`          |
+| `pnpm vitals`          | Build, then measure Core Web Vitals with Lighthouse (see below)        |
+
+## Measuring performance
+
+`pnpm vitals` builds the site and serves `dist/` the way GitHub Pages does
+(gzip, `Cache-Control: max-age=600`, trailing-slash redirects). It then runs
+Lighthouse 13 on a fixed set of routes and prints the median of each metric as
+a Markdown table. Lighthouse is fetched with `pnpm dlx`, so it is not a project
+dependency. You need a local Chrome or Chromium.
+
+```bash
+pnpm vitals                                   # mobile + desktop, 3 runs each
+pnpm vitals --no-build --runs=5 --preset=mobile
+pnpm vitals --routes=/,/projects/ --scheme=dark
+pnpm vitals --compare=.vitals/<earlier-run>/summary.json   # show deltas
+```
+
+- `mobile` is Lighthouse's default throttling: slow 4G, 4× CPU slowdown, and a
+  Moto G Power viewport. `desktop` is `--preset=desktop`.
+- `--scheme` sets `prefers-color-scheme` (default `light`). Headless Chrome
+  follows the OS theme otherwise, and the two themes render different code
+  colors. Check both before you trust a contrast result.
+- Raw Lighthouse JSON and `summary.json` go to `.vitals/<timestamp>/`, which
+  git ignores.
+- The local server adds no TLS, DNS, or CDN time, so TTFB is about 1 ms. Treat
+  LCP and FCP as lab numbers for comparing builds, not as field data. Field data
+  is in the Chrome UX Report and in Search Console.
 
 ## Authoring a post
 
