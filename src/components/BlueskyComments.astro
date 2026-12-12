@@ -234,6 +234,12 @@ const profileUrl = `https://bsky.app/profile/${blueskyHandle}`;
     &--empty {
       font-style: italic;
       color: var(--color-gray);
+
+      // An inline link needs more than color to stand out from body text (WCAG 1.4.1).
+      a {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
     }
   }
 </style>
