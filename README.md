@@ -158,7 +158,7 @@ Then run `pnpm projects:images <id>` to download the site's OpenGraph image into
 
 ## Deployment
 
-Pushes to `source` (or `main`/`master`) trigger `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages via the official Pages action. The custom domain is configured in `public/CNAME`.
+Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages via the official Pages action. The custom domain is configured in `public/CNAME`.
 
 To deploy manually, run the workflow from the Actions tab.
 
