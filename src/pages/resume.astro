@@ -1,0 +1,147 @@
+---
+import { resumeHtml } from '../lib/resume';
+import siteConfig from '../site.config';
+
+// Deliberately outside BaseLayout: this page is a manual page, not the blog.
+// No sidebar, no header, no footer; just the text in a pager.
+const title = 'resume(7) - Vincent Taverna';
+const description = 'My resume, as a manual page. Plain text, no PDF required.';
+const canonicalUrl = new URL('/resume/', siteConfig.url).toString();
+const antiFlashScript = `(()=>{try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch{}})();`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'"
+    />
+    <script is:inline set:html={antiFlashScript} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="text/plain" href="/resume.txt" title="resume(7), plain text" />
+    <link rel="icon" sizes="32x32" href="/favicon-32x32.png" type="image/png" />
+    <link rel="icon" sizes="16x16" href="/favicon-16x16.png" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <meta property="og:site_name" content={siteConfig.title} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body>
+    <main id="main" aria-label="resume(7) manual page">
+      <pre class="manpage" tabindex="0" set:html={resumeHtml} />
+      <p class="pager">
+        <a href="/" class="pager__end" aria-keyshortcuts="q">(END)</a>
+        <span class="pager__hint">press <kbd>q</kbd> to quit</span>
+        <span class="pager__sep" aria-hidden="true">&middot;</span>
+        <a href="/resume.txt">plain text</a>
+      </p>
+    </main>
+    <script>
+      // Like a pager: `q` quits, back to the blog.
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'q' || event.metaKey || event.ctrlKey || event.altKey) return;
+        window.location.assign('/');
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --fg: #1b1b1b;
+    --bg: #ffffff;
+    --link: #3365cd;
+    --muted: #6b6b6b;
+    --focus: #3365cd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e8e8e8;
+      --bg: #0f1115;
+      --link: #8ab4ff;
+      --muted: #9a9a9a;
+      --focus: #8ab4ff;
+    }
+  }
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --fg: #1b1b1b;
+    --bg: #ffffff;
+    --link: #3365cd;
+    --muted: #6b6b6b;
+    --focus: #3365cd;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --fg: #e8e8e8;
+    --bg: #0f1115;
+    --link: #8ab4ff;
+    --muted: #9a9a9a;
+    --focus: #8ab4ff;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  body {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: clamp(11px, 2.1vw, 15px);
+    line-height: 1.45;
+  }
+  main {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 1.5em 1.5ch;
+  }
+  .manpage {
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 8;
+    font: inherit;
+  }
+  .manpage:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+  .manpage b {
+    font-weight: 700;
+  }
+  a {
+    color: var(--link);
+  }
+  .pager {
+    margin: 1.5em 0 0;
+    color: var(--muted);
+  }
+  .pager__end {
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--fg);
+    color: var(--bg);
+    padding: 0 0.5ch;
+  }
+  .pager__hint,
+  .pager__sep {
+    margin-inline: 1ch;
+  }
+  kbd {
+    font: inherit;
+    font-weight: 700;
+  }
+</style>

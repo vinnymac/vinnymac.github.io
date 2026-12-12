@@ -1,11 +1,4 @@
----
-title: 'Resume'
-description: 'My resume, as a manual page. Plain text, no PDF required.'
----
-
-Read it the way it was meant to be read: `man resume`. This is a plain-text rendering of my resume as a manual page, with the same history as the PDF but none of the pagination.
-
-<pre class="manpage" tabindex="0" role="region" aria-label="resume(7) manual page">RESUME(7)                     Employment Manual                      RESUME(7)
+RESUME(7)                     Employment Manual                      RESUME(7)
 
 <b>NAME</b>
        vincent-taverna - founding staff engineer, builder of flight-deal
@@ -230,4 +223,3 @@ Read it the way it was meant to be read: `man resume`. This is a plain-text rend
        <a href="https://vincenttaverna.com">https://vincenttaverna.com</a>
 
 Dec 2026                                                             RESUME(7)
-</pre>

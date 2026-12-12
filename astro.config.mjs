@@ -44,8 +44,9 @@ export default defineConfig({
   trailingSlash: 'ignore',
   redirects: {
     '/orbit': 'https://orbit.vinnymac.dev/',
-    // The resume briefly shipped as a post; it lives under /pages/ now.
-    '/posts/resume': '/pages/resume/',
+    // The resume briefly shipped as a post, then as a blog page.
+    '/posts/resume': '/resume/',
+    '/pages/resume': '/resume/',
   },
   prefetch: { defaultStrategy: 'hover' },
   integrations: [sitemap()],

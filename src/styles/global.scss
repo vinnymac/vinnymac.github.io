@@ -204,21 +204,6 @@
     margin: 1.5em 0;
   }
 
-  // Hand-set manual page (see the resume post). Never wrap: the layout is the content.
-  pre.manpage {
-    background: var(--bg-muted);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.68em;
-    line-height: 1.4;
-    white-space: pre;
-    tab-size: 8;
-
-    &:focus-visible {
-      outline: 2px solid var(--link);
-      outline-offset: 2px;
-    }
-  }
-
   :not(pre) > code {
     background: var(--bg-muted);
     border-radius: 3px;
