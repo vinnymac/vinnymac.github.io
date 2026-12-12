@@ -1,0 +1,10 @@
+title: ōtaka
+summary: A browser shooter inspired by Ikaruga. Switch between cyan and red to absorb matching fire and deal double damage to enemies of the opposite color. Fly solo or with up to eight players online.
+role: Creator
+kind: site
+date: '2026-12-12'
+status: active
+url: https://otaka.vinnymac.dev/
+image: ../../assets/projects/og/otaka.webp
+imageAlt: The ōtaka title beside a hawk-shaped aircraft banking across a red sun.
+tags: [Browser game]
