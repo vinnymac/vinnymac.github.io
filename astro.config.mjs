@@ -72,9 +72,11 @@ export default defineConfig({
     shikiConfig: {
       // Dual themes — Shiki emits CSS variables consumed by both modes.
       // The active theme is selected via `color-scheme` (and our data-theme override).
+      // The `-default` (Primer) themes keep every token at >= 4.5:1 against their
+      // background; legacy github-dark comments are 3.04:1 (fails WCAG 1.4.3).
       themes: {
-        light: 'github-light',
-        dark: 'github-dark',
+        light: 'github-light-default',
+        dark: 'github-dark-default',
       },
       wrap: true,
     },
