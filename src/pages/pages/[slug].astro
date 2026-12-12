@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import Page from '../../components/Page.astro';
 import MarkdownImages from '../../components/MarkdownImages.astro';
+import { socialCard } from '../../lib/public-images';
 import siteConfig from '../../site.config';
 
 export const getStaticPaths = (async () => {
@@ -24,7 +25,7 @@ const { title, description, socialImage } = page.data;
 <BaseLayout
   title={`${title} - ${siteConfig.title}`}
   description={description ?? siteConfig.subtitle}
-  socialImage={socialImage}
+  socialImage={await socialCard(socialImage)}
 >
   <Sidebar />
   <Page title={title}>

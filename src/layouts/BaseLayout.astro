@@ -1,4 +1,5 @@
 ---
+import { publicImage } from '../lib/public-images';
 import siteConfig from '../site.config';
 import '../styles/global.scss';
 
@@ -12,7 +13,7 @@ export interface ArticleMeta {
 interface Props {
   title: string;
   description?: string;
-  socialImage?: string;
+  socialImage?: { src: string; width?: number; height?: number };
   /** Present on post pages — toggles og:type=article and emits article:* meta. */
   article?: ArticleMeta;
   /** schema.org JSON-LD payload — emitted as <script type="application/ld+json">. */
@@ -38,8 +39,8 @@ const {
   wide = false,
 } = Astro.props;
 const { author, url } = siteConfig;
-const metaImage = socialImage ?? author.photo;
-const metaImageUrl = new URL(metaImage, url).toString();
+const { width, height } = socialImage ?? publicImage(author.photo);
+const metaImageUrl = new URL(socialImage?.src ?? author.photo, url).toString();
 const canonicalUrl = new URL(Astro.url.pathname, url).toString();
 // Large card when there's a real social image; small card otherwise.
 const twitterCard = socialImage ? 'summary_large_image' : 'summary';
@@ -112,6 +113,12 @@ const csp = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={metaImageUrl} />
+    {width && height && (
+      <>
+        <meta property="og:image:width" content={String(width)} />
+        <meta property="og:image:height" content={String(height)} />
+      </>
+    )}
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content={ogType} />
     {article && (

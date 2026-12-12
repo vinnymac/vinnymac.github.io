@@ -99,3 +99,18 @@ async function addSources(
   for (const source of sources) tree.appendChild(picture, source);
   tree.appendChild(picture, img);
 }
+
+// Keep the square author portrait for summary cards. Large cards use a
+// conventional JPEG that social crawlers can fetch without parsing <picture>.
+export async function socialCard(url?: string) {
+  if (!url) return undefined;
+  if (url.startsWith('https://')) return { src: url };
+  const src = publicImage(url);
+  const width = 1200;
+  const height = 630;
+  if (src.width < width || src.height < height) {
+    throw new Error(`Social image must be at least ${width}×${height}: ${url}`);
+  }
+  const card = await getImage({ src, width, height, fit: 'cover', format: 'jpg', quality: 82 });
+  return { src: card.src, width, height };
+}
