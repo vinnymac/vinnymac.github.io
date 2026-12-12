@@ -49,7 +49,14 @@ const antiFlashScript = `(()=>{try{const t=localStorage.getItem('theme');if(t===
 const speculationRules = JSON.stringify({
   prerender: [
     {
-      where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/rss.xml' } }] },
+      // Pages only. Posts link to full-size photos (200 KB+); hovering one would
+      // otherwise prerender the whole file. Also skips the RSS feed and sitemaps.
+      where: {
+        and: [
+          { href_matches: '/*' },
+          { not: { href_matches: '/*.(jpe?g|png|gif|webp|avif|svg|mp4|webm|xml|pdf)' } },
+        ],
+      },
       eagerness: 'moderate',
     },
   ],
