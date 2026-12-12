@@ -28,8 +28,8 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { pageNum, totalPages, pagePosts } = Astro.props;
-const prevUrl = pageNum === 2 ? '/' : `/page/${pageNum - 1}`;
-const nextUrl = pageNum < totalPages ? `/page/${pageNum + 1}` : undefined;
+const prevUrl = pageNum === 2 ? '/' : `/page/${pageNum - 1}/`;
+const nextUrl = pageNum < totalPages ? `/page/${pageNum + 1}/` : undefined;
 const title = `Posts - Page ${pageNum} - ${siteConfig.title}`;
 ---
 

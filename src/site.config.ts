@@ -61,8 +61,8 @@ const config: SiteConfig = {
   // },
   menu: [
     { label: 'Articles', path: '/' },
-    { label: 'Projects', path: '/projects' },
-    { label: 'About me', path: '/pages/about' },
+    { label: 'Projects', path: '/projects/' },
+    { label: 'About me', path: '/pages/about/' },
   ],
   contacts: [
     { label: 'email', href: 'mailto:vincent.taverna@proton.me' },

@@ -10,14 +10,15 @@
 // in its absence, prefers-color-scheme picks based on OS preference.
 
 @mixin light-tokens {
-  // Brand
-  --color-primary: #5d93ff;
-  --color-secondary: #f7a046;
+  // Brand. Text colors keep >= 4.5:1 (WCAG 1.4.3) on --color-white, and the
+  // primary also on --color-gray-bg (hovered menu items, code inside links).
+  --color-primary: #3365cd;
+  --color-secondary: #ad6504;
 
   // Surfaces & text
   --color-base: #222;
   --color-white: #fff;
-  --color-gray: #888;
+  --color-gray: #767676;
   --color-gray-border: #e6e6e6;
   --color-gray-bg: #ebebeb;
 }
