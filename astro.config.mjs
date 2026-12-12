@@ -5,22 +5,7 @@ import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeExternalLinks from 'rehype-external-links';
 import { visit } from 'unist-util-visit';
-import remarkPublicImages from './src/lib/remark-public-images.ts';
 import siteConfig from './src/site.config.ts';
-
-// Defensive rehype plugin: ensure raw HTML <img> in markdown also gets
-// loading="lazy" and decoding="async". Astro images and remark-public-images
-// already cover the common paths; this catches any inline <img> a post emits.
-function rehypeLazyImages() {
-  return (tree) => {
-    visit(tree, 'element', (node) => {
-      if (node.tagName !== 'img') return;
-      node.properties ??= {};
-      node.properties.loading ??= 'lazy';
-      node.properties.decoding ??= 'async';
-    });
-  };
-}
 
 // Wrap each <pre> in a <div class="code-block"> with a "Copy" button.
 // The click handler is a global script in src/scripts/code-copy.ts (loaded by BaseLayout).
@@ -80,7 +65,6 @@ export default defineConfig({
     },
     processor: unified({
       smartypants: true,
-      remarkPlugins: [remarkPublicImages],
       rehypePlugins: [
         rehypeSlug,
         [
@@ -92,7 +76,6 @@ export default defineConfig({
           },
         ],
         [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
-        rehypeLazyImages,
         rehypeCodeCopy,
       ],
     }),

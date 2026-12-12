@@ -6,6 +6,8 @@ import PostAuthor from '../components/PostAuthor.astro';
 import BlueskyComments from '../components/BlueskyComments.astro';
 import ShareMenu from '../components/ShareMenu.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
+import MarkdownImages from '../components/MarkdownImages.astro';
+import { socialCard } from '../lib/public-images';
 import siteConfig from '../site.config';
 import type { Post } from '../lib/posts';
 import { buildPostGraph } from '../lib/structured-data';
@@ -21,7 +23,8 @@ const pageTitle = `${title} - ${siteConfig.title}`;
 const titleTransitionName = `post-title-${post.id.replace(/[^a-z0-9-]+/gi, '-').toLowerCase()}`;
 
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).toString();
-const imageUrl = new URL(socialImage ?? siteConfig.author.photo, siteConfig.url).toString();
+const card = await socialCard(socialImage);
+const imageUrl = new URL(card?.src ?? siteConfig.author.photo, siteConfig.url).toString();
 
 const article = {
   publishedTime: date,
@@ -35,7 +38,7 @@ const structuredData = buildPostGraph(post, canonicalUrl, imageUrl);
 <BaseLayout
   title={pageTitle}
   description={description ?? siteConfig.subtitle}
-  socialImage={socialImage}
+  socialImage={card}
   article={article}
   structuredData={structuredData}
   standardDocumentUri={standardDocumentUri}
@@ -54,7 +57,7 @@ const structuredData = buildPostGraph(post, canonicalUrl, imageUrl);
             {title}
           </h1>
           <div class="content__body">
-            <slot />
+            <MarkdownImages layout="post" priority={post.data.priorityImage}><slot /></MarkdownImages>
           </div>
         </div>
       </div>

@@ -11,6 +11,7 @@ const posts = defineCollection({
     description: z.string().optional(),
     category: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    priorityImage: z.boolean().default(false),
     draft: z.boolean().default(false),
     socialImage: z.string().optional(),
     blueskyThreadUrl: z.url().optional(),

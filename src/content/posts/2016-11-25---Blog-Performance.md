@@ -2,6 +2,7 @@
 title: 'Blog Performance'
 date: '2016-11-25T02:06:00.000Z'
 draft: false
+priorityImage: true
 slug: 'blog-performance'
 category: JavaScript
 tags:

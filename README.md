@@ -35,6 +35,7 @@ Other scripts:
 | Command                | Description                                                            |
 | ---------------------- | ---------------------------------------------------------------------- |
 | `pnpm build`           | Build the static site to `dist/`                                       |
+| `pnpm check:images`    | Check built image dimensions, alt attributes, files, and loading hints |
 | `pnpm check`           | Type-check Astro + TypeScript                                          |
 | `pnpm fmt`             | Format with oxfmt (use `pnpm fmt:check` to verify)                     |
 | `pnpm lint`            | Lint with oxlint                                                       |
@@ -54,12 +55,17 @@ description: 'Short summary used for previews + social cards.'
 category: 'category-name'
 tags: ['tag-a', 'tag-b']
 slug: 'stable-url-slug' # optional; falls back to filename
-socialImage: '/media/foo.jpg' # optional, lives under public/
+priorityImage: true # optional, for a first image visible on initial load
+socialImage: '/media/foo.jpg' # optional, at least 1200×630 under public/
 draft: false
 blueskyThreadUrl: 'https://bsky.app/profile/vinnymac.dev/post/...' # optional; enables comments
 standardDocumentUri: 'at://did:plc:.../site.standard.document/...' # set by `sequoia publish`; don't edit by hand
 ---
 ```
+
+### Images
+
+Put JPEGs or PNGs under `public/` and use a root-relative Markdown image with descriptive alt text, such as `![Desk with glasses](/media/image-1.jpg)`. Astro builds AVIF and WebP variants and keeps the original URL for links, the lightbox and RSS. For third-party images, use an HTML `<img>` with `alt`, `width` and `height` so builds can reserve the right space offline. Run `pnpm build && pnpm check:images` to check the generated pages.
 
 ### Bluesky comments
 
