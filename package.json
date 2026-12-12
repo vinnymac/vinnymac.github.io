@@ -23,7 +23,8 @@
     "@astrojs/markdown-remark": "^7.3.5",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.7"
+    "astro": "^7.4.7",
+    "parse5": "7.3.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

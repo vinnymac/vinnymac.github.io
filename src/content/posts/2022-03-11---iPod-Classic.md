@@ -2,6 +2,7 @@
 title: 'iPod Classic Revival'
 date: '2022-03-29T05:24:00.000Z'
 draft: false
+priorityImage: true
 slug: 'ipod-classic-revival'
 category: apple
 tags:

@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { render } from 'astro:content';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { contentImages } from '../lib/public-images';
 import siteConfig from '../site.config';
 import { getPublishedPosts, postPath } from '../lib/posts';
 
@@ -20,7 +21,7 @@ export async function GET(context: APIContext) {
   const items = await Promise.all(
     posts.map(async (post) => {
       const { Content } = await render(post);
-      const html = await container.renderToString(Content);
+      const html = await contentImages(await container.renderToString(Content), 'feed');
       return {
         title: post.data.title,
         pubDate: post.data.date,

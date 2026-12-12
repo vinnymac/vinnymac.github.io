@@ -20,6 +20,9 @@ importers:
       astro:
         specifier: ^7.4.7
         version: 7.4.7(@astrojs/markdown-remark@7.3.5)(@types/node@24.12.3)(sass@1.99.0)(yaml@2.8.4)
+      parse5:
+        specifier: 7.3.0
+        version: 7.3.0
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12

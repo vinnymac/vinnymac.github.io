@@ -1,0 +1,19 @@
+---
+import { contentImages } from '../lib/public-images';
+
+interface Props {
+  layout: 'post' | 'page';
+  priority: boolean;
+}
+
+const { layout, priority } = Astro.props;
+const markup = await contentImages(await Astro.slots.render('default'), layout, priority);
+---
+
+<Fragment set:html={markup} />
+
+<style>
+  :global(.content__body img, .page__body img) {
+    height: auto;
+  }
+</style>

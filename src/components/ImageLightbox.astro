@@ -10,46 +10,48 @@
   <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close preview">
     ✕
   </button>
-  <img class="lightbox__image" alt="" />
 </dialog>
 
 <script>
   const init = () => {
     const dialog = document.querySelector<HTMLDialogElement>('[data-image-lightbox]');
     if (!dialog) return;
-    const lightboxImg = dialog.querySelector<HTMLImageElement>('.lightbox__image');
     const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
-    if (!lightboxImg || !closeBtn) return;
+    if (!closeBtn) return;
 
-    const open = (src: string, alt: string) => {
-      lightboxImg.src = src;
-      lightboxImg.alt = alt;
-      dialog.showModal();
-    };
+    const lightboxImg = new Image();
+    lightboxImg.className = 'lightbox__image';
+    lightboxImg.decoding = 'async';
 
-    const close = () => {
-      dialog.close();
+    dialog.addEventListener('close', () => {
+      lightboxImg.remove();
       lightboxImg.removeAttribute('src');
-      lightboxImg.alt = '';
-    };
+    });
 
     // Click delegation on every post-body image.
     document.addEventListener('click', (e) => {
-      const target = e.target as HTMLElement;
+      const target = e.target;
+      if (!(target instanceof Element)) return;
       const img = target.closest<HTMLImageElement>('.content__body img');
       if (!img) return;
       // Don't lightbox images that are inside links — let the link navigate.
       if (img.closest('a')) return;
       e.preventDefault();
-      open(img.currentSrc || img.src, img.alt || '');
+      // The fallback URL always points at the full-size original.
+      lightboxImg.width = Number(img.getAttribute('width'));
+      lightboxImg.height = Number(img.getAttribute('height'));
+      lightboxImg.alt = img.alt;
+      lightboxImg.src = img.src;
+      dialog.append(lightboxImg);
+      dialog.showModal();
     });
 
     // Click on the dialog's backdrop (outside the image) closes.
     dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) close();
+      if (e.target === dialog || e.target === lightboxImg) dialog.close();
     });
 
-    closeBtn.addEventListener('click', close);
+    closeBtn.addEventListener('click', () => dialog.close());
   };
 
   if (document.readyState === 'loading') {
@@ -101,7 +103,7 @@
     }
   }
 
-  .lightbox__image {
+  .lightbox :global(.lightbox__image) {
     display: block;
     max-width: 95vw;
     max-height: 95vh;
