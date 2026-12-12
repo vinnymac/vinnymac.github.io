@@ -42,7 +42,11 @@ function rehypeCodeCopy() {
 export default defineConfig({
   site: siteConfig.url,
   trailingSlash: 'ignore',
-  redirects: { '/orbit': 'https://orbit.vinnymac.dev/' },
+  redirects: {
+    '/orbit': 'https://orbit.vinnymac.dev/',
+    // The resume briefly shipped as a post; it lives under /pages/ now.
+    '/posts/resume': '/pages/resume/',
+  },
   prefetch: { defaultStrategy: 'hover' },
   integrations: [sitemap()],
   build: {

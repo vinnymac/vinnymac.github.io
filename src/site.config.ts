@@ -61,6 +61,7 @@ const config: SiteConfig = {
   // },
   menu: [
     { label: 'Articles', path: '/' },
+    { label: 'Resume', path: '/pages/resume/' },
     { label: 'Projects', path: '/projects/' },
     { label: 'About me', path: '/pages/about/' },
   ],

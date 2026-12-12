@@ -1,13 +1,5 @@
 ---
-title: 'resume(7)'
-date: '2026-12-09T12:00:00.000Z'
-draft: false
-slug: 'resume'
-category: career
-tags:
-  - 'resume'
-  - 'manpage'
-  - 'career'
+title: 'Resume'
 description: 'My resume, as a manual page. Plain text, no PDF required.'
 ---
 
